@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TATA ONE | Employee Portal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            <h2>TATA <span>ONE</span></h2>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <a href="#home" class="nav-link active">
+                <i class="fas fa-house"></i> Overview
+            </a>
+
+            <a href="#announcements" class="nav-link">
+                <i class="fas fa-bullhorn"></i> Announcements
+            </a>
+
+            <a href="#people" class="nav-link">
+                <i class="fas fa-users"></i> People & Teams
+            </a>
+
+            <a href="#learning" class="nav-link">
+                <i class="fas fa-book-open"></i> Learning Hub
+            </a>
+
+            <a href="#benefits" class="nav-link">
+                <i class="fas fa-heart"></i> My Benefits
+            </a>
+            <a href="{{ url_for('logout') }}" class="nav-link">
+                <i class="fas fa-right-from-bracket"></i> Logout
+            </a>
+        </nav>
+
+        <p class="menu-title">QUICK TOOLS</p>
+
+        <nav>
+            <a href="#calendar" class="nav-link">
+                <i class="fas fa-calendar"></i> Calendar
+            </a>
+
+            <a href="#help" class="nav-link">
+                <i class="fas fa-circle-question"></i> Help Centre
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fas fa-headset"></i>
+                <h4>Need a hand?</h4>
+                <p>Find answers and support from your people team.</p>
+                <a href="#help">Visit Help Centre →</a>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">{{ employee_initials or 'EM' }}</div>
+
+                <div>
+                    <h4>{{ employee_name or 'Employee' }}</h4>
+                    <p>{{ department or 'Team Member' }}{% if employee_code %} · {{ employee_code }}{% endif %}</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="home">
+
+        <!-- TOP NAVBAR -->
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="breadcrumb">
+                Workspace / <strong>Overview</strong>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+
+                    <input type="text"
+                    id="searchInput"
+                    placeholder="Search employees, tools...">
+                </div>
+
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span></span>
+                </button>
+
+                <div class="top-avatar">{{ employee_initials or 'EM' }}</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <p class="welcome-date">
+                    <i class="fas fa-circle"></i>
+                    EMPLOYEE WORKSPACE
+                </p>
+
+                <h1>
+                    Good Morning,<br>
+                    <span>{{ employee_name or 'Employee' }}!</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Great things happen when we move forward together.
+                    Welcome to your employee workspace.
+                </p>
+
+                <p class="welcome-meta" style="margin-top: 10px; font-size: 13px; color: #b9d7e9;">
+                    <strong>Employee ID:</strong> {{ employee_code or 'N/A' }} &nbsp;|&nbsp;
+                    <strong>Department:</strong> {{ department or 'General' }}
+                </p>
+
+                <div class="welcome-buttons">
+
+                    <a href="#people" class="primary-btn">
+                        Explore Workspace
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#announcements" class="secondary-btn">
+                        What's New?
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="welcome-art">
+
+                <div class="art-circle"></div>
+
+                <div class="art-card">
+
+                    <i class="fas fa-star"></i>
+
+                    <p>ONE TEAM</p>
+
+                    <h2>
+                        One Vision.<br>
+                        Infinite Possibilities.
+                    </h2>
+
+                    <div class="art-line"></div>
+
+                    <small>
+                        Together, we make a difference.
+                    </small>
+
+                </div>
+
+                <div class="floating-label">
+                    <i class="fas fa-users"></i>
+                    People First
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+
+        <section class="quick-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-subtitle">YOUR DAY, MADE EASIER</p>
+                    <h2>Quick Access</h2>
+                </div>
+
+                <a href="#help">View All Tools →</a>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+                <a href="#calendar" class="quick-card">
+                    <div class="quick-icon purple">
+                        <i class="fas fa-calendar-days"></i>
+                    </div>
+
+                    <div>
+                        <h3>My Calendar</h3>
+                        <p>Meetings & Events</p>
+                    </div>
+
+                    <i class="fas fa-arrow-up-right-from-square arrow"></i>
+                </a>
+
+
+                <a href="#people" class="quick-card">
+                    <div class="quick-icon orange">
+                        <i class="fas fa-user-group"></i>
+                    </div>
+
+                    <div>
+                        <h3>Team Directory</h3>
+                        <p>Find Your Colleagues</p>
+                    </div>
+
+                    <i class="fas fa-arrow-up-right-from-square arrow"></i>
+                </a>
+
+
+                <a href="#learning" class="quick-card">
+                    <div class="quick-icon blue">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <h3>Learning Hub</h3>
+                        <p>Build New Skills</p>
+                    </div>
+
+                    <i class="fas fa-arrow-up-right-from-square arrow"></i>
+                </a>
+
+
+                <a href="#benefits" class="quick-card">
+                    <div class="quick-icon green">
+                        <i class="fas fa-gift"></i>
+                    </div>
+
+                    <div>
+                        <h3>My Benefits</h3>
+                        <p>Employee Benefits</p>
+                    </div>
+
+                    <i class="fas fa-arrow-up-right-from-square arrow"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANNOUNCEMENTS AND CALENDAR -->
+
+        <div class="content-grid">
+
+
+            <!-- ANNOUNCEMENTS -->
+
+            <section class="panel" id="announcements">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="section-subtitle">STAY IN THE LOOP</p>
+                        <h2>What's Happening?</h2>
+                    </div>
+
+                    <a href="#announcements">All Updates →</a>
+
+                </div>
+
+
+                <div class="announcement-card">
+
+                    <div class="announcement-image">
+
+                        <i class="fas fa-people-group"></i>
+
+                        <h3>PEOPLE<br>& CULTURE</h3>
+
+                    </div>
+
+
+                    <div class="announcement-content">
+
+                        <span class="tag">PEOPLE & CULTURE</span>
+
+                        <p class="date">DECEMBER 03, 2026</p>
+
+                        <h3>
+                            Building a Workplace
+                            Where Everyone Belongs
+                        </h3>
+
+                        <p>
+                            Discover the everyday actions that
+                            help create an inclusive and supportive
+                            workplace.
+                        </p>
+
+                        <a href="#people">Read More →</a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="news-item">
+
+                    <div class="news-date">
+                        <h3>08</h3>
+                        <p>DEC</p>
+                    </div>
+
+                    <div>
+                        <h4>Learning Week Is Coming Soon</h4>
+                        <p>Explore workshops and new skills.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="news-item">
+
+                    <div class="news-date">
+                        <h3>12</h3>
+                        <p>DEC</p>
+                    </div>
+
+                    <div>
+                        <h4>Employee Wellbeing Programme</h4>
+                        <p>Take care of your health and wellbeing.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CALENDAR -->
+
+            <div class="right-column">
+
+                <section class="panel" id="calendar">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="section-subtitle">PLAN AHEAD</p>
+                            <h2>Coming Up</h2>
+                        </div>
+
+                        <span class="month">DEC '26</span>
+
+                    </div>
+
+
+                    <div class="event">
+
+                        <div class="event-date">
+                            <h3>05</h3>
+                            <p>SAT</p>
+                        </div>
+
+                        <div>
+                            <h4>Team Connect</h4>
+                            <p>10:00 AM · Meeting Room</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="event">
+
+                        <div class="event-date">
+                            <h3>08</h3>
+                            <p>TUE</p>
+                        </div>
+
+                        <div>
+                            <h4>Learning Week</h4>
+                            <p>11:30 AM · Online Session</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="event">
+
+                        <div class="event-date">
+                            <h3>12</h3>
+                            <p>SAT</p>
+                        </div>
+
+                        <div>
+                            <h4>Community Programme</h4>
+                            <p>09:00 AM · Registration</p>
+                        </div>
+
+                    </div>
+
+                    <a href="#calendar" class="calendar-link">
+                        Open Calendar →
+                    </a>
+
+                </section>
+
+
+                <!-- MOTIVATIONAL CARD -->
+
+                <section class="quote-card">
+
+                    <i class="fas fa-quote-left"></i>
+
+                    <h3>
+                        Coming together is a beginning.
+                        Working together is success.
+                    </h3>
+
+                    <p>— Thought for the Week</p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- PEOPLE AND LEARNING -->
+
+        <div class="bottom-grid">
+
+
+            <section class="panel" id="people">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="section-subtitle">BETTER, TOGETHER</p>
+                        <h2>People & Community</h2>
+                    </div>
+
+                    <a href="#people">Meet the Team →</a>
+
+                </div>
+
+
+                <div class="people-content">
+
+                    <div class="people-avatars">
+                        <span>AK</span>
+                        <span>RM</span>
+                        <span>PS</span>
+                        <span>+8</span>
+                    </div>
+
+                    <div>
+                        <h4>Your People Make the Difference.</h4>
+
+                        <p>
+                            Connect with colleagues, discover teams
+                            and celebrate achievements.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="panel learning-panel" id="learning">
+
+                <div class="learning-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+
+                <div>
+
+                    <p class="section-subtitle">KEEP GROWING</p>
+
+                    <h2>Make Your Next Move.</h2>
+
+                    <p>
+                        Explore learning paths and improve
+                        your professional skills.
+                    </p>
+
+                    <a href="#learning">Explore Learning →</a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- BENEFITS SECTION -->
+
+        <section class="benefits-section panel" id="benefits">
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="section-subtitle">EMPLOYEE EXPERIENCE</p>
+                    <h2>Employee Benefits</h2>
+                </div>
+
+            </div>
+
+            <div class="benefits-grid">
+
+                <div class="benefit-item">
+                    <i class="fas fa-heart-pulse"></i>
+                    <h3>Health & Wellness</h3>
+                    <p>Explore wellbeing resources.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-book"></i>
+                    <h3>Learning Support</h3>
+                    <p>Discover training opportunities.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-award"></i>
+                    <h3>Recognition</h3>
+                    <p>Celebrate employee achievements.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <i class="fas fa-people-roof"></i>
+                    <h3>Work-Life Balance</h3>
+                    <p>Find resources for a balanced life.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HELP SECTION -->
+
+        <section class="help-section panel" id="help">
+
+            <div>
+                <p class="section-subtitle">WE ARE HERE TO HELP</p>
+                <h2>Need Employee Support?</h2>
+                <p>Connect with the support team for assistance.</p>
+            </div>
+
+            <a href="mailto:hr@example.com" class="primary-btn">
+                Contact Support
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 TATA ONE | Employee Portal Concept Demo
+            </p>
+
+            <p>
+                Designed for People. Built for Progress.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- NOTIFICATION MESSAGE -->
+
+<div id="toast" class="toast"></div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
